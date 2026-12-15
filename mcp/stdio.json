@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "huawei-images": {
+      "command": "node",
+      "args": ["C:/MCP/huawei-mcp.mjs"],
+      "env": {
+        "HIS_MCP_URL": "http://127.0.0.1:3000/api/mcp",
+        "HIS_MCP_TOKEN": "REEMPLAZAR_SOLO_EN_LA_CONFIGURACION_PRIVADA"
+      }
+    }
+  }
+}

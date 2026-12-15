@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "mcp:setup": "node scripts/setup-mcp.mjs",
+    "test:mcp": "vitest run tests/mcp.test.ts",
     "lint": "next lint",
     "test": "vitest run",
     "test:cache": "vitest run tests/profile-cache.test.ts",
@@ -13,10 +15,12 @@
     "smoke": "bash tests/smoke.sh"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@supabase/supabase-js": "^2.45.0",
     "next": "15.5.27",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",

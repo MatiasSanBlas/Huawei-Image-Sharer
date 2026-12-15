@@ -26,12 +26,12 @@ import { createClient } from '@supabase/supabase-js'
 
 const BASE = process.env.BASE_URL || 'http://localhost:3000'
 
-const supabase = createClient(
-  process.env.SUPABASE_URL!,
-  process.env.SUPABASE_ANON_KEY!
-)
+const supabase = process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY
+  ? createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY)
+  : null
 
 async function signIn(email: string, password: string) {
+  if (!supabase) throw new Error('Missing Supabase test configuration')
   const { data, error } = await supabase.auth.signInWithPassword({ email, password })
   if (error) throw new Error(`Sign in failed for ${email}: ${error.message}`)
   return data.session!
@@ -84,14 +84,9 @@ describe.skipIf(!hasEnv)('Approval flow (E2E)', () => {
 
   beforeAll(async () => {
     adminToken = (await signIn(process.env.ADMIN_EMAIL!, process.env.ADMIN_PASSWORD!)).access_token
-    testToken = (await signIn(process.env.TEST_EMAIL!, process.env.TEST_PASSWORD!)).access_token
-
-    // Get test user id from profile or admin users list
-    const { data: session } = await supabase.auth.signInWithPassword({
-      email: process.env.TEST_EMAIL!,
-      password: process.env.TEST_PASSWORD!,
-    })
-    testUserId = session!.user.id
+    const session = await signIn(process.env.TEST_EMAIL!, process.env.TEST_PASSWORD!)
+    testToken = session.access_token
+    testUserId = session.user.id
   })
 
   it('step 1: test user starts as pending', async () => {

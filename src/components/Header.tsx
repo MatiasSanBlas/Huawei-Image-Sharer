@@ -3,8 +3,9 @@
 import { supabase } from '@/lib/supabase-client'
 import { useRouter } from 'next/navigation'
 import BrandLogo from './BrandLogo'
+import McpAccess from './McpAccess'
 
-export default function Header() {
+export default function Header({ isAdmin }: { isAdmin: boolean }) {
   const router = useRouter()
 
   async function handleLogout() {
@@ -20,12 +21,10 @@ export default function Header() {
         <span className="header-product">Image Sharer</span>
       </div>
 
-      <button
-        onClick={handleLogout}
-        className="header-logout"
-      >
-        Cerrar sesión
-      </button>
+      <div className="header-actions">
+        {isAdmin && <McpAccess />}
+        <button onClick={handleLogout} className="header-logout">Cerrar sesión</button>
+      </div>
     </header>
   )
 }

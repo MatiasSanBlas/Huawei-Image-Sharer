@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "id": "huawei-images-token",
+      "type": "promptString",
+      "description": "Token MCP de Huawei Image Sharer",
+      "password": true
+    }
+  ],
+  "servers": {
+    "huawei-images": {
+      "type": "http",
+      "url": "http://127.0.0.1:3000/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:huawei-images-token}"
+      }
+    }
+  }
+}

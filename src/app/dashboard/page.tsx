@@ -169,7 +169,7 @@ export default function DashboardPage() {
             return
           }
           setUserRole(data.role || 'user')
-          setApprovalStatus('approved')
+          setApprovalStatus(data.status)
         }
       } catch (err: any) {
         console.error('Error checking approval:', err.message)
@@ -401,9 +401,11 @@ export default function DashboardPage() {
     return <FullPageSpinner />
   }
 
+  const isAdmin = approvalStatus === 'approved' && userRole === 'admin'
+
   return (
     <div style={{ minHeight: '100vh', background: colors.pageBg }}>
-      <Header />
+      <Header isAdmin={isAdmin} />
       <main className={`dashboard-main${showSelectionDock ? ' dashboard-main--with-selection' : ''}`} id="main-content">
         <div className="dashboard-heading">
           <div>
@@ -622,7 +624,7 @@ export default function DashboardPage() {
           </>
         )}
 
-        {userRole === 'admin' && <AdminPanel />}
+        {isAdmin && <AdminPanel />}
       </main>
       {showSelectionDock && (
         <div className="selection-dock" role="region" aria-label="Imágenes seleccionadas">

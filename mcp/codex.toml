@@ -1,0 +1,4 @@
+[mcp_servers.huawei_images]
+url = "http://127.0.0.1:3000/api/mcp"
+bearer_token_env_var = "HIS_MCP_TOKEN"
+default_tools_approval_mode = "writes"

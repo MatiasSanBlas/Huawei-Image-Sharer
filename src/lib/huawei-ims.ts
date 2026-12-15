@@ -78,7 +78,7 @@ async function fetchImagesForRegion(
   ak: string,
   sk: string,
   regionConfig: RegionConfig
-): Promise<any[]> {
+): Promise<any[] | null> {
   const baseUrl = buildBaseUrl(regionConfig.region)
   const url = new URL(`${baseUrl}/v2/cloudimages`)
   url.searchParams.set('__imagetype', 'private')
@@ -92,7 +92,7 @@ async function fetchImagesForRegion(
     if (!res.ok) {
       const errBody = await res.text()
       console.error(`IMS list failed for region ${regionConfig.region} (${res.status}): ${errBody}`)
-      return []
+      return null
     }
 
     const data = await res.json()
@@ -106,11 +106,11 @@ async function fetchImagesForRegion(
     return filtered.map((img: any) => ({ ...img, region: regionConfig.region }))
   } catch (err) {
     console.error(`IMS list error for region ${regionConfig.region}:`, err)
-    return []
+    return null
   }
 }
 
-export async function listPrivateImages() {
+export async function getImageCatalog() {
   const { ak, sk } = getCredentials()
   const regions = getRegions()
 
@@ -118,7 +118,14 @@ export async function listPrivateImages() {
     regions.map((rc) => fetchImagesForRegion(ak, sk, rc))
   )
 
-  return results.flat()
+  return {
+    images: results.flatMap(images => images ?? []),
+    unavailableRegions: regions.filter((_, index) => results[index] === null).map(rc => rc.region),
+  }
+}
+
+export async function listPrivateImages() {
+  return (await getImageCatalog()).images
 }
 
 export async function shareImages(
